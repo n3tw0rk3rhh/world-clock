@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live World Clock: Mykonos, Hamburg, Key West</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      background-color: #f0f8ff;
+    }
+    .clock-container {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .clock-box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 250px;
+      text-align: center;
+    }
+    h2 {
+      color: #2c3e50;
+    }
+    .time {
+      font-size: 2.5em;
+      font-weight: bold;
+      color: #34495e;
+    }
+    .location {
+      font-size: 1.1em;
+      color: #7f8c8d;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌍 Live World Clock</h1>
+  <div class="clock-container">
+    <div class="clock-box" id="mykonos">
+      <h2>Mykonos</h2>
+      <div class="time" id="mykonos-time">--:--:--</div>
+      <div class="location">Greece</div>
+    </div>
+
+    <div class="clock-box" id="hamburg">
+      <h2>Hamburg</h2>
+      <div class="time" id="hamburg-time">--:--:--</div>
+      <div class="location">Germany</div>
+    </div>
+
+    <div class="clock-box" id="key-west">
+      <h2>Key West</h2>
+      <div class="time" id="key-west-time">--:--:--</div>
+      <div class="location">USA</div>
+    </div>
+  </div>
+
+  <script>
+    function fetchTime(location) {
+      fetch(`https://worldtimeapi.org/api/timezone/${location}`)
+        .then(response => response.json())
+        .then(data => {
+          const timeString = data.datetime.split('T')[1].split('+')[0];
+          const [hours, minutes, seconds] = timeString.split(':');
+          const displayTime = `${hours}:${minutes}:${seconds}`;
+          document.getElementById(location + '-time').textContent = displayTime;
+        })
+        .catch(err => console.error('Error fetching time:', err));
+    }
+
+    // Fetch time for each location
+    fetchTime('Europe/Athens'); // Mykonos is in Greece (Athens timezone)
+    fetchTime('Europe/Berlin');  // Hamburg is in Germany (Berlin timezone)
+    fetchTime('America/New_York'); // Key West is in US Eastern Time (New York timezone)
+
+    // Optional: Auto-refresh every 10 seconds
+    setInterval(() => {
+      fetchTime('Europe/Athens');
+      fetchTime('Europe/Berlin');
+      fetchTime('America/New_York');
+    }, 10000);
+  </script>
+</body>
+</html>
